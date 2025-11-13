@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* additional styles for width animation */
+.search-input {
+  transition: width 200ms ease, opacity 200ms ease;
+}

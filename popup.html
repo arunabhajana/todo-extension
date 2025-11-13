@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>To‑Do</h1>
+      <div class="header-actions">
+        <input id="searchInput" type="search" placeholder="Search tasks..." />
+      </div>
+    </header>
+
+    <form id="addForm" class="add-form">
+      <input id="newTaskInput" type="text" placeholder="Add a new task" autocomplete="off" />
+      <input id="dueInput" type="datetime-local" title="Optional due date" />
+      <select id="prioritySelect" title="Priority">
+        <option value="normal">Normal</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="addBtn" type="submit">Add</button>
+    </form>
+
+    <div class="filters">
+      <div class="filter-buttons">
+        <button data-filter="all" class="filter active">All</button>
+        <button data-filter="active" class="filter">Active</button>
+        <button data-filter="completed" class="filter">Completed</button>
+      </div>
+      <div class="export-import">
+        <button id="exportBtn">Export</button>
+        <button id="importBtn">Import</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <footer class="footer">
+      <span id="count"></span>
+      <div class="footer-buttons">
+        <button id="clearCompleted">Clear completed</button>
+        <button id="clearAll">Clear all</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
